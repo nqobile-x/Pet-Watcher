@@ -1,0 +1,8 @@
+{
+  "name": "Pet Watcher",
+  "description": "A comprehensive AI-powered pet care companion using Gemini for symptom analysis, vet finding, health tracking, and interactive advice.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}
