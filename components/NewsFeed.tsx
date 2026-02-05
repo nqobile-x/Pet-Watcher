@@ -8,7 +8,6 @@ export const NewsFeed: React.FC = () => {
   const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
-    // Initial fetch on mount
     if (!initialized) {
         handleRefresh();
         setInitialized(true);
@@ -27,56 +26,67 @@ export const NewsFeed: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4 md:p-8">
-      <div className="flex items-center justify-between mb-8">
+    <div className="max-w-6xl mx-auto p-6 md:p-10">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10 gap-4">
         <div>
-           <h2 className="text-2xl font-bold text-slate-800">Pet Health News & Recalls</h2>
-           <p className="text-slate-500 text-sm">Real-time updates via Google Search Grounding</p>
+           <h2 className="text-3xl font-bold text-slate-900 mb-2">Pet Health News</h2>
+           <p className="text-slate-500">Curated updates on recalls and safety alerts.</p>
         </div>
         <button 
             onClick={handleRefresh}
             disabled={loading}
-            className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors text-sm font-medium"
+            className="px-6 py-2.5 bg-slate-900 text-white rounded-xl hover:bg-slate-800 transition-all text-sm font-bold shadow-lg shadow-slate-200 active:scale-95"
         >
-            {loading ? 'Refreshing...' : '🔄 Refresh News'}
+            {loading ? 'Refreshing...' : '🔄 Refresh Feed'}
         </button>
       </div>
 
       {loading && !news && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-pulse">
-            <div className="h-40 bg-slate-200 rounded-xl"></div>
-            <div className="h-40 bg-slate-200 rounded-xl"></div>
-            <div className="h-40 bg-slate-200 rounded-xl"></div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-pulse">
+            <div className="h-64 bg-slate-200 rounded-3xl col-span-2"></div>
+            <div className="h-64 bg-slate-200 rounded-3xl"></div>
+            <div className="h-40 bg-slate-200 rounded-3xl"></div>
+            <div className="h-40 bg-slate-200 rounded-3xl"></div>
+            <div className="h-40 bg-slate-200 rounded-3xl"></div>
         </div>
       )}
 
       {news && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <h3 className="font-bold text-lg text-slate-800 mb-4 border-b pb-2">Latest Summary</h3>
-                <div className="prose prose-slate max-w-none">
-                    <p className="whitespace-pre-wrap">{news.text}</p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 bg-white p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
+                <div className="flex items-center gap-3 mb-6 pb-6 border-b border-slate-100">
+                    <span className="text-3xl">📢</span>
+                    <h3 className="font-bold text-2xl text-slate-900">Weekly Summary</h3>
+                </div>
+                <div className="prose prose-slate max-w-none prose-lg text-slate-600 prose-headings:font-bold prose-a:text-teal-600">
+                    <p className="whitespace-pre-wrap leading-relaxed">{news.text}</p>
                 </div>
             </div>
 
-            <div className="lg:col-span-1 flex flex-col gap-4">
-                <h3 className="font-bold text-lg text-slate-800">Sources</h3>
+            <div className="lg:col-span-1 space-y-6">
+                <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <span className="w-1 h-6 bg-teal-500 rounded-full"></span>
+                    Sources & Links
+                </h3>
                 {news.chunks?.filter(c => c.web).map((chunk, i) => (
                     <a 
                         key={i} 
                         href={chunk.web?.uri} 
                         target="_blank" 
                         rel="noreferrer"
-                        className="block bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-teal-300 transition-all group"
+                        className="block group bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
                     >
-                        <h4 className="font-bold text-teal-700 text-sm mb-1 group-hover:underline line-clamp-2">
+                        <h4 className="font-bold text-slate-800 text-base mb-2 group-hover:text-teal-600 line-clamp-2 transition-colors">
                             {chunk.web?.title}
                         </h4>
-                        <p className="text-xs text-slate-400 truncate">{chunk.web?.uri}</p>
+                        <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <span className="bg-slate-50 px-2 py-1 rounded-md border border-slate-100 font-medium truncate max-w-[200px]">{new URL(chunk.web?.uri || '').hostname}</span>
+                            <span>↗</span>
+                        </div>
                     </a>
                 ))}
                 {(!news.chunks || news.chunks.length === 0) && (
-                    <div className="text-slate-400 text-sm italic">No direct sources linked.</div>
+                    <div className="p-6 bg-slate-50 rounded-2xl text-center text-slate-400 text-sm">No direct sources available.</div>
                 )}
             </div>
         </div>
